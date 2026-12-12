@@ -20,4 +20,8 @@
     <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.16" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Demeshkevich.Domain\Demeshkevich.Domain.csproj" />
+  </ItemGroup>
+
 </Project>
