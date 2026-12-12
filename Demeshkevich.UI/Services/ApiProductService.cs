@@ -31,9 +31,18 @@ GetProductListAsync(string? categoryNormalizedName, int pageNo = 1)
         return response;
     }
 
-    public Task<ResponseData<Dish>> GetProductByIdAsync(int id)
+    public async Task<ResponseData<Dish>> GetProductByIdAsync(int id)
     {
-        throw new NotImplementedException();
+        var responseData = new ResponseData<Dish>();
+        var response = await httpClient.GetAsync($"{httpClient.BaseAddress}{id}");
+        if (response.IsSuccessStatusCode)
+        {
+            responseData.Data = await response.Content.ReadFromJsonAsync<Dish>();
+            return responseData;
+        }
+        responseData.Success = false;
+        responseData.ErrorMessage = "Ошибка чтения API";
+        return responseData;
     }
 
     public Task UpdateProductAsync(int id, Dish product, IFormFile? formFile)

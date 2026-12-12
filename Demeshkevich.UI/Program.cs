@@ -2,8 +2,16 @@ using System.Security.Claims;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.EntityFrameworkCore;
+using Serilog;
 using Demeshkevich.UI.Data;
+using Demeshkevich.UI.Middleware;
 using Demeshkevich.UI.Services;
+
+Log.Logger = new LoggerConfiguration()
+    .WriteTo.Console()
+    .WriteTo.File("logs/log.txt", rollingInterval:
+RollingInterval.Day)
+    .CreateLogger();
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -30,6 +38,8 @@ builder.Services.AddAuthorization(opt =>
 builder.Services.AddSingleton<IEmailSender, NoOpEmailSender>();
 builder.Services.AddControllersWithViews();
 builder.Services.AddHttpContextAccessor();
+builder.Services.AddDistributedMemoryCache();
+builder.Services.AddSession();
 builder.Services.AddHttpClient<IProductService, ApiProductService>(opt
    => opt.BaseAddress = new Uri("https://localhost:7002/api/dishes/"))
     .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
@@ -59,6 +69,8 @@ else
 
 app.UseHttpsRedirection();
 app.UseRouting();
+app.UseSession();
+app.UseFileLogger();
 
 app.UseAuthentication();
 app.UseAuthorization();
