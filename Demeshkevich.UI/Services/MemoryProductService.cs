@@ -26,27 +26,27 @@ public class MemoryProductService : IProductService
         {
             new Dish {Id = 1, Name="Суп-харчо",
                 Description="Очень острый, невкусный",
-                Calories =200, Image="Images/soup.png",
+                Calories =200, Image="Images/soup.jpg",
                 CategoryId=
 _categories.Find(c=>c.NormalizedName.Equals("soups")).Id},
             new Dish { Id = 2, Name="Борщ",
                 Description="Много сала, без сметаны",
-                Calories =330, Image="Images/borsch.png",
+                Calories =330, Image="Images/borsch.jpg",
                 CategoryId=
 _categories.Find(c=>c.NormalizedName.Equals("soups")).Id},
             new Dish { Id = 3, Name="Цезарь",
                 Description="С курицей и соусом",
-                Calories =250, Image="Images/salad.png",
+                Calories =250, Image="Images/salad.jpg",
                 CategoryId=
 _categories.Find(c=>c.NormalizedName.Equals("salads")).Id},
             new Dish { Id = 4, Name="Брускетта",
                 Description="С томатами",
-                Calories =180, Image="Images/starter.png",
+                Calories =180, Image="Images/starter.jpg",
                 CategoryId=
 _categories.Find(c=>c.NormalizedName.Equals("starters")).Id},
             new Dish { Id = 5, Name="Сок",
                 Description="Апельсиновый",
-                Calories =90, Image="Images/juice.png",
+                Calories =90, Image="Images/juice.jpg",
                 CategoryId=
 _categories.Find(c=>c.NormalizedName.Equals("drinks")).Id},
         };
