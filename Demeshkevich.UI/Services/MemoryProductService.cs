@@ -7,9 +7,13 @@ public class MemoryProductService : IProductService
 {
     List<Dish> _dishes;
     List<Category> _categories;
+    private readonly IConfiguration _config;
 
-    public MemoryProductService(ICategoryService categoryService)
+    public MemoryProductService(
+                            IConfiguration config,
+                            ICategoryService categoryService)
     {
+        _config = config;
         _categories = categoryService.GetCategoryListAsync()
                                     .Result
                                     .Data;
@@ -22,35 +26,35 @@ public class MemoryProductService : IProductService
         {
             new Dish {Id = 1, Name="Суп-харчо",
                 Description="Очень острый, невкусный",
-                Calories =200, Image="Images/soup.jpg",
+                Calories =200, Image="Images/soup.png",
                 CategoryId=
 _categories.Find(c=>c.NormalizedName.Equals("soups")).Id},
             new Dish { Id = 2, Name="Борщ",
                 Description="Много сала, без сметаны",
-                Calories =330, Image="Images/borsch.jpg",
+                Calories =330, Image="Images/borsch.png",
                 CategoryId=
 _categories.Find(c=>c.NormalizedName.Equals("soups")).Id},
             new Dish { Id = 3, Name="Цезарь",
                 Description="С курицей и соусом",
-                Calories =250, Image="Images/salad.jpg",
+                Calories =250, Image="Images/salad.png",
                 CategoryId=
 _categories.Find(c=>c.NormalizedName.Equals("salads")).Id},
             new Dish { Id = 4, Name="Брускетта",
                 Description="С томатами",
-                Calories =180, Image="Images/starter.jpg",
+                Calories =180, Image="Images/starter.png",
                 CategoryId=
 _categories.Find(c=>c.NormalizedName.Equals("starters")).Id},
             new Dish { Id = 5, Name="Сок",
                 Description="Апельсиновый",
-                Calories =90, Image="Images/juice.jpg",
+                Calories =90, Image="Images/juice.png",
                 CategoryId=
 _categories.Find(c=>c.NormalizedName.Equals("drinks")).Id},
         };
     }
 
-    public Task<ResponseData<ListModel<Dish>>> GetProductListAsync(string? categoryNormalizedName, int pageNo = 1)
+    public Task<ResponseData<ProductListModel<Dish>>> GetProductListAsync(string? categoryNormalizedName, int pageNo = 1)
     {
-        var result = new ResponseData<ListModel<Dish>>();
+        var result = new ResponseData<ProductListModel<Dish>>();
         int? categoryId = null;
 
         if (categoryNormalizedName != null)
@@ -64,7 +68,19 @@ c.NormalizedName.Equals(categoryNormalizedName))
 d.CategoryId.Equals(categoryId))?
             .ToList();
 
-        result.Data = new ListModel<Dish>() { Items = data };
+        int pageSize = _config.GetSection("ItemsPerPage").Get<int>();
+        int totalPages = (int)Math.Ceiling(data.Count /
+(double)pageSize);
+
+        var listData = new ProductListModel<Dish>()
+        {
+            Items = data.Skip((pageNo - 1) *
+pageSize).Take(pageSize).ToList(),
+            CurrentPage = pageNo,
+            TotalPages = totalPages
+        };
+
+        result.Data = listData;
 
         if (data.Count == 0)
         {
