@@ -11,6 +11,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Demeshkevich.API", "Demeshk
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Demeshkevich.Tests", "Demeshkevich.Tests\Demeshkevich.Tests.csproj", "{DF9E9B63-CAA1-4787-BE93-6A1212B4F94E}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Demeshkevich.Blazor", "Demeshkevich.Blazor\Demeshkevich.Blazor.csproj", "{24B0D1DC-DC25-499A-94B4-414491B4DB14}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -69,6 +71,18 @@ Global
 		{DF9E9B63-CAA1-4787-BE93-6A1212B4F94E}.Release|x64.Build.0 = Release|Any CPU
 		{DF9E9B63-CAA1-4787-BE93-6A1212B4F94E}.Release|x86.ActiveCfg = Release|Any CPU
 		{DF9E9B63-CAA1-4787-BE93-6A1212B4F94E}.Release|x86.Build.0 = Release|Any CPU
+		{24B0D1DC-DC25-499A-94B4-414491B4DB14}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{24B0D1DC-DC25-499A-94B4-414491B4DB14}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{24B0D1DC-DC25-499A-94B4-414491B4DB14}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{24B0D1DC-DC25-499A-94B4-414491B4DB14}.Debug|x64.Build.0 = Debug|Any CPU
+		{24B0D1DC-DC25-499A-94B4-414491B4DB14}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{24B0D1DC-DC25-499A-94B4-414491B4DB14}.Debug|x86.Build.0 = Debug|Any CPU
+		{24B0D1DC-DC25-499A-94B4-414491B4DB14}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{24B0D1DC-DC25-499A-94B4-414491B4DB14}.Release|Any CPU.Build.0 = Release|Any CPU
+		{24B0D1DC-DC25-499A-94B4-414491B4DB14}.Release|x64.ActiveCfg = Release|Any CPU
+		{24B0D1DC-DC25-499A-94B4-414491B4DB14}.Release|x64.Build.0 = Release|Any CPU
+		{24B0D1DC-DC25-499A-94B4-414491B4DB14}.Release|x86.ActiveCfg = Release|Any CPU
+		{24B0D1DC-DC25-499A-94B4-414491B4DB14}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
